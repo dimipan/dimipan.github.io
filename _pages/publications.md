@@ -21,7 +21,7 @@ Each of the four papers in my thesis has a [project page](/projects/) with figur
 
 * **Panagopoulos Dimitris**, Perrusquía Adolfo and Guo Weisi (2026). "LUCIFER: A Typed Middleware Interface for Externalising Semantic Reasoning from Decision-Making." <i>Under review.</i> <a href="https://dimipan.github.io/projects-pages-dimi/lucifer/">Project page</a>.
 
-* **Panagopoulos Dimitris**, Perrusquía Adolfo, Xing Yang and Guo Weisi (2026). "Model-Free Runtime Measurement of Task-Relevant Information." <i>arXiv preprint arXiv:2611.14111</i>. <a href="https://arxiv.org/abs/2611.14111">arXiv</a>, <a href="https://dimipan.github.io/projects-pages-dimi/ast/">Project page</a>, <a href="https://github.com/dimipan/ast-telemetry">Code</a>.
+* **Panagopoulos Dimitris**, Perrusquía Adolfo, Xing Yang and Guo Weisi (2026). "Task-Referenced Representation and Measurement of Information Acquisition." In preparation. Revised version of "Model-Free Runtime Measurement of Task-Relevant Information," <i>arXiv preprint arXiv:2611.14111</i>. <a href="https://arxiv.org/abs/2611.14111">arXiv (earlier version)</a>, <a href="https://dimipan.github.io/projects-pages-dimi/ast/">Project page</a>, <a href="https://github.com/dimipan/ast-telemetry">Code</a>.
 
 * **Panagopoulos Dimitris**, Perrusquía Adolfo and Guo Weisi (2026). "Monitoring Task Information Acquisition from Hindsight Outcomes." <i>Preprint, under review.</i> <a href="https://dimipan.github.io/projects-pages-dimi/resolver/">Project page</a>, <a href="https://github.com/dimipan/resolver-monitor">Code</a>.
 

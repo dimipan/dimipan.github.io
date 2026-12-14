@@ -23,7 +23,7 @@ A system can look busy and still learn nothing new, by circling the same room or
 My thesis, *Representation and Assessment of Task-Relevant Information for Autonomous Decision-Making*, investigates four distinct questions within this broader research agenda.
 
 - **[LUCIFER](https://dimipan.github.io/projects-pages-dimi/lucifer/)** — how can external evidence and experience be translated into typed signals and advice that different decision-makers can use while retaining control of their own decisions?
-- **[Acquisition-State Telemetry](https://dimipan.github.io/projects-pages-dimi/ast/)** — how can a common runtime monitor assess prospective progress and informational friction relative to declared task requirements?
+- **[Acquisition-State Telemetry](https://dimipan.github.io/projects-pages-dimi/ast/)** — how can information acquisition be represented against declared task requirements, without a model of the process that generates the evidence, and measured from that representation?
 - **[The resolver](https://dimipan.github.io/projects-pages-dimi/resolver/)** — how can an external monitor learn from completed episodes to assess the realised informational contribution of observations during execution?
 - **[Reachable information](https://dimipan.github.io/projects-pages-dimi/reachable/)** — before an action's outcome is known, how much timely access to useful evidence does that action preserve or sacrifice relative to its alternatives?
 
