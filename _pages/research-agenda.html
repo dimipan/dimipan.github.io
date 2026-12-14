@@ -414,6 +414,14 @@ code {
 .transfer-table tr:hover td { color: var(--text); }
 .pillar-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
 .pillar-card a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero::before { animation: none; }
+  .hero-label, .hero h1, .hero .subtitle, .hero .author-line {
+    animation: none; opacity: 1;
+  }
+  .pillar-card { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -421,7 +429,7 @@ code {
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <div class="logo"><a href="/" style="color:inherit;text-decoration:none">D. Panagopoulos // PhD</a></div>
+    <div class="logo"><a href="/" style="color:inherit;text-decoration:none">D. Panagopoulos // Research</a></div>
     <div class="nav-links">
       <a href="#problem">Problem</a>
       <a href="#idea">Idea</a>
@@ -436,10 +444,10 @@ code {
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-label">PhD research, Cranfield University</div>
-    <h1>How can we tell whether an autonomous system is <span class="gradient-text">learning what its task needs</span>?</h1>
-    <p class="subtitle">My thesis, <em>Representation and Assessment of Task-Relevant Information for Autonomous Decision-Making</em>, is in its final weeks and goes in for examination in January 2027. This page explains what it is about, how its four papers fit together, and where I want to take it next.</p>
-    <p class="author-line">Dimitris Panagopoulos &nbsp;·&nbsp; Cranfield University &nbsp;·&nbsp; EPSRC iCASE with Thales UK</p>
+    <div class="hero-label">Research agenda · Information and decision-making</div>
+    <h1>How do intelligent systems <span class="gradient-text">become informed</span>?</h1>
+    <p class="subtitle">I study how systems interpret evidence, acquire task-relevant information and make decisions that shape what they can learn next. My aim is to make these informational processes explicit and measurable, so they can be understood and assessed independently of the mechanisms making decisions.</p>
+    <p class="author-line">Dimitris Panagopoulos &nbsp;·&nbsp; AI and autonomous systems research</p>
   </div>
 </section>
 
@@ -451,61 +459,63 @@ code {
     <h2>The problem</h2>
   </div>
 
-  <p class="lead">Many autonomous systems spend much of their time gathering information. A search robot needs to know where people were last seen. A dialogue agent needs answers to its questions. A robot arm needs to find out whether its grasp has worked. How well they do depends on how well they gather and use that information.</p>
+  <p class="lead">Many autonomous systems spend much of their time gathering information. A search robot needs to know where people were last seen. A dialogue agent needs answers to its questions. A robot arm needs evidence that its grasp has worked. Their decisions depend on what they find out, not just on what actions they take.</p>
 
-  <p>Two things make this hard to watch from the outside. A system can stay busy and learn nothing new, by circling the same room or asking the same question in different words. And a perfectly sensible step can reveal nothing straight away, such as walking towards a building before you can look inside it. When evidence comes from somewhere else, like a witness report, the system also has to work out what that report means for its task.</p>
+  <p>Yet outward activity is an incomplete picture of the informational process. A system can stay busy without resolving anything, by circling the same room or asking the same question in different words. Repeated observations can also be informative, and a sensible action may reveal nothing immediately, such as walking towards a building before looking inside it. External evidence, like a witness report, has to be interpreted before it can inform a decision.</p>
 
-  <p>In most methods all of this is folded into the decision-maker itself. So when a mission fails, the outcome alone can't tell you whether the evidence was misread, never gathered, or used badly.</p>
+  <p>A final success or failure tells us relatively little about these distinctions. Was the evidence misinterpreted? Was an outstanding requirement left unresolved? Did a search action delay access to useful evidence? Or did the decision-maker make poor use of the information it had? These are different questions, and they call for different ways of representing and assessing information.</p>
 
   <div class="divider"></div>
 
   <div class="section-header" id="idea">
     <div class="section-number">Part II</div>
-    <h2>The idea</h2>
+    <h2>The research idea</h2>
   </div>
 
-  <p class="lead">Take these informational functions out of the decision-maker and give them their own outputs, which can be inspected, reused and swapped.</p>
+  <p class="lead">Treat task-relevant information as a scientific object in its own right, rather than only as an input to a decision-making algorithm.</p>
 
-  <p>The thesis looks at two such functions. The first is <strong>interpreting evidence</strong>, which means turning what someone reports into something a planner or a learning agent can act on. The second is <strong>assessing acquisition</strong>, which means telling, while the system runs, whether it is gaining the information its task needs, stalling, or making a move that will pay off later.</p>
+  <p>Two themes guide my work. The first is <strong>representation and separation</strong>: how can informational functions be given explicit interfaces and outputs, so their contributions can be studied apart from the policy or planner that consumes them? The second is <strong>measurement and validity</strong>: what quantities capture the intended informational properties, and when can seemingly reasonable measurements fail?</p>
+
+  <p>Task relevance supplies the reference frame. The same observation can be useful for one question and irrelevant to another. Novelty is not necessarily useful information, repetition is not necessarily wasted effort, and an immediately uninformative action need not be a poor decision. The aim is to formulate measurements that respect these distinctions, and to investigate their behaviour before assuming that they will improve a system's performance.</p>
 
   <div class="callout">
     <div class="callout-label teal">Where it comes from</div>
-    <p>The motivating setting throughout is search and rescue, where a misread report or a wasted minute has real consequences. The same questions apply wherever an AI system gathers information over time, from robots to interactive agents and language-model assistants that search, ask and plan.</p>
+    <p>My earlier work on probabilistic operator-intent recognition and shared autonomy led me towards questions about information and decision authority. Search and rescue subsequently became the motivating setting for my PhD. The same underlying questions arise in human–AI interaction and in agents that gather evidence, search and reason over extended periods.</p>
   </div>
 
   <div class="divider"></div>
 
   <div class="section-header" id="papers">
     <div class="section-number">Part III</div>
-    <h2>Four papers, one question</h2>
+    <h2>Four questions from my doctoral research</h2>
   </div>
 
-  <p>Each paper answers one research question. Each has a project page with figures, results and code.</p>
+  <p>My thesis, <em>Representation and Assessment of Task-Relevant Information for Autonomous Decision-Making</em>, develops this agenda through four complementary studies. Each addresses a distinct research question with its own formulation, assumptions and experiments. They share a scientific motivation rather than forming a single integrated system.</p>
 
   <div class="pillar-grid">
     <div class="pillar-card">
-      <div class="pillar-tag">Interpreting evidence</div>
-      <h3>LUCIFER, a shared middleware for evidence</h3>
-      <p>Reports are turned into typed signals that different decision-makers can use without being rebuilt, and each one keeps control of its own choices. In a search-and-rescue study, a learning agent and a planner used the same signals. A shared safety constraint stopped hazard collisions in successful missions for both, and advice on what to ask helped only the agent whose bottleneck was asking.</p>
-      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/lucifer/">Project page →</a></p>
+      <div class="pillar-tag">Meaning · LUCIFER</div>
+      <h3>What does external evidence mean for a decision?</h3>
+      <p>LUCIFER separates semantic interpretation and outcome-informed advice from action selection through a typed middleware interface. In controlled search-and-rescue experiments, a learning agent and a planner used the same semantic services while retaining their own decision mechanisms. Advice improved query selection in both, but its contribution to mission completion depended on their respective task bottlenecks.</p>
+      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/lucifer/">Project page →</a> <span style="color:var(--text-muted);font-size:0.85rem">· Journal manuscript under revision</span></p>
     </div>
     <div class="pillar-card">
-      <div class="pillar-tag">Assessing acquisition, with declared rules</div>
-      <h3>Acquisition-State Telemetry</h3>
-      <p>One fixed monitor, with no model of the world, follows two signals. One tracks progress towards the task's requirements, and the other is a friction signal that rises when evidence keeps repeating without adding anything. The same settings ran on eight very different processes, from search-and-rescue dialogue to robot manipulation. In closed-loop training, agents penalised for friction still completed their missions when the friction signal was used to cut episodes short.</p>
-      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/ast/">Project page →</a></p>
+      <div class="pillar-tag">Acquisition · Acquisition-State Telemetry</div>
+      <h3>How is the process of becoming informed progressing?</h3>
+      <p>AST separates domain-specific evidence interpretation from a fixed causal monitor that needs no model of system dynamics. Its two channels assess prospective acquisition progress and informational friction, which contextualises recurrence by realised resolution gain and outstanding requirements. The same monitor configuration was evaluated across eight substrates. Simpler detectors were competitive in some conditions; the contribution is a common measurement architecture, not universal detector superiority. In a controlled study, policies trained with a friction penalty under early termination retained their completion advantage under an alternative stopping rule.</p>
+      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/ast/">Project page →</a> <span style="color:var(--text-muted);font-size:0.85rem">· Preprint</span></p>
     </div>
     <div class="pillar-card">
-      <div class="pillar-tag">Assessing acquisition, looking back</div>
-      <h3>The resolver</h3>
-      <p>After an episode ends its answer is known. The resolver learns from such episodes how much each observation moved the system's belief about the answer. It showed that the obvious statistic, the signed change in belief, cancels out when evidence conflicts and raises false alarms even with perfect beliefs. Accumulated change of either sign told stalls apart from productive activity better than the behavioural and rule-based monitors it was compared with.</p>
-      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/resolver/">Project page →</a></p>
+      <div class="pillar-tag">Realised information · The resolver</div>
+      <h3>What informational contribution did an observation make?</h3>
+      <p>The resolver learns from completed episodes whose task answers become known in hindsight. During execution, an external predictor estimates the answer distribution from the observed history. Signed net-change statistics can conceal informative conflicting evidence even when the beliefs are exact. Accumulating divergence between successive answer distributions avoids that cancellation and supports the detection of low-information periods while the answer remains open.</p>
+      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/resolver/">Project page →</a> <span style="color:var(--text-muted);font-size:0.85rem">· Submitted manuscript</span></p>
     </div>
     <div class="pillar-card">
-      <div class="pillar-tag">Assessing acquisition, looking ahead</div>
-      <h3>Reachable information</h3>
-      <p>Some good actions reveal nothing yet. This monitor is learned offline from logged experience and asks whether an action keeps useful evidence reachable in time. Comparing actions under one generous time budget hides delay, even with exact values. Averaging the comparison over many budgets exposes it.</p>
-      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/reachable/">Project page →</a></p>
+      <div class="pillar-tag">Prospective opportunity · Reachable information</div>
+      <h3>What future information does an action preserve or sacrifice?</h3>
+      <p>This study pairs a measure of how much information remains attainable with an opportunity gap that assesses a chosen action before its outcome is observed, relative to available alternatives. The gap is averaged over action budgets because a single generous budget can conceal delay even with exact values. The monitor learns its estimates offline from logged episodes with hindsight answers; the learned values also reveal limitations, including optimism after evidence is exhausted.</p>
+      <p style="margin-top:0.8rem"><a href="https://dimipan.github.io/projects-pages-dimi/reachable/">Project page →</a> <span style="color:var(--text-muted);font-size:0.85rem">· Preprint</span></p>
     </div>
   </div>
 
@@ -513,41 +523,59 @@ code {
 
   <div class="section-header" id="findings">
     <div class="section-number">Part IV</div>
-    <h2>What holds across the four</h2>
+    <h2>What the work has taught me</h2>
   </div>
 
   <div class="callout">
-    <div class="callout-label teal">The task still has to be stated</div>
-    <p>Every method learned or measured something, but none of them discovered what the task was. Someone still had to say what question was being answered or which requirements counted.</p>
+    <div class="callout-label teal">Task relevance is a premise, not a discovery</div>
+    <p>The studies require a stated task, declared requirements or hindsight answers. They investigate informational functions relative to that reference, rather than discovering for themselves what should matter. This makes the questions tractable, while leaving evolving or contested task definitions open.</p>
   </div>
   <div class="callout purple">
-    <div class="callout-label purple">The choice of measure matters</div>
-    <p>Some reasonable-looking measures failed even when every quantity they used was exact. Signed belief change and single-budget comparisons both hid exactly the cases that mattered. Picking the statistic is a design decision in its own right.</p>
+    <div class="callout-label purple">A measurement can fail even with exact inputs</div>
+    <p>Signed belief-change statistics and single-budget opportunity comparisons can conceal precisely the cases they are meant to reveal. Exact-reference experiments help separate limitations of the chosen quantity from errors in learning or estimating it. More accurate estimators alone cannot repair a poorly chosen measurement.</p>
   </div>
   <div class="callout warm">
-    <div class="callout-label warm">The same signal does different things for different agents</div>
-    <p>Whether an informational output helped depended on who received it. Advice about what to ask raised mission success for a planner but not for a learner that was still learning to move.</p>
+    <div class="callout-label warm">Useful information is not the same as better decisions</div>
+    <p>Representing evidence, estimating an informational quantity, distinguishing productive from unproductive activity and improving task outcomes are separate achievements. LUCIFER's advice had different operational consequences for its two clients. AST's common architecture and its condition-dependent diagnostic results likewise support different claims.</p>
   </div>
+
+  <p>These findings shape how I work. I combine mathematical formulation, exact references where available, and controlled computational experiments. The doctoral studies use simulation, recorded trajectories and dialogue corpora, with selected closed-loop demonstrations. They establish properties within their stated assumptions and evaluated conditions; applying them to less controlled systems is a further research question.</p>
 
   <div class="divider"></div>
 
   <div class="section-header" id="next">
     <div class="section-number">Part V</div>
-    <h2>What comes next</h2>
+    <h2>Where I want to take this next</h2>
   </div>
 
-  <p>The most direct next step is to let these assessments <strong>step in</strong>. An agent proposes an action, an external monitor estimates what information that action gives up, and a gate either accepts it or asks the agent to reconsider. That would test whether better diagnosis turns into better missions, and how much good search it costs.</p>
+  <p class="lead">The broader agenda is to understand how information is represented, transformed and assessed as intelligent systems interact with their environments, with people and with one another.</p>
 
-  <p>Other open questions follow from the studies. They include setting alarm thresholds without labelled stalls, testing the interpretation of evidence on real reports from human responders, and learning the task descriptions themselves from outcomes instead of declaring them by hand.</p>
+  <div class="work-entry">
+    <div class="work-meta"><span class="badge">Representation and mediation</span></div>
+    <h3>What happens to meaning as information passes between systems?</h3>
+    <p>I want to investigate how evidence, intent and uncertainty are represented when information is translated or mediated by AI, including what is preserved, omitted or altered. This also raises a deeper question: how should task relevance be established when goals evolve or when different people disagree about what matters?</p>
+  </div>
 
-  <p>More broadly, I want to work on monitoring and evaluating autonomous and AI systems while they run, so that people can see what a system is doing and step in when it matters. That covers robots in the field and agents that work over long horizons with tools and outside information.</p>
+  <div class="work-entry">
+    <div class="work-meta"><span class="badge purple">Measurement and reasoning dynamics</span></div>
+    <h3>How can we evaluate the process, not just the final answer?</h3>
+    <p>I am interested in extending sequential information assessment to longer-horizon reasoning, retrieval and tool use, including situations with conflicting evidence. A further question is how external observations relate to internal representations, and when a diagnostic measurement remains meaningful across different systems or environments.</p>
+  </div>
+
+  <div class="work-entry">
+    <div class="work-meta"><span class="badge gold">Prospective assessment and intervention</span></div>
+    <h3>When should an informational assessment change a decision?</h3>
+    <p>One possible next step is to use prospective information assessments to support selective intervention in an agent's proposed actions. I want to understand when intervention improves outcomes, when it obstructs productive exploration, and how its costs should be evaluated. This includes calibration and validation beyond the controlled settings of my doctoral work.</p>
+  </div>
+
+  <p>These are research directions, rather than claims that the existing methods already solve them. I see opportunities to investigate them across robotics, human–AI systems and language-model agents, especially where decisions depend on uncertain, evolving or externally supplied evidence.</p>
 
 </div>
 
 <div class="footer">
   <p>Dimitris Panagopoulos · Cranfield University · Faculty of Engineering and Applied Sciences</p>
-  <p style="margin-top:0.3rem">Supervisors: Prof. Weisi Guo &middot; Dr Adolfo Perrusquía</p>
-  <p style="margin-top:0.3rem">EPSRC iCASE with Thales UK (EP/X52475X/1)</p>
+  <p style="margin-top:0.3rem">Doctoral supervisors: Prof. Weisi Guo &middot; Dr Adolfo Perrusquía</p>
+  <p style="margin-top:0.3rem">Doctoral funding: EPSRC iCASE with Thales UK (EP/X52475X/1)</p>
   <p style="margin-top:0.5rem"><a href="/publications/">Publications</a> &middot; <a href="/projects/">Projects</a> &middot; <a href="/">Home</a></p>
 </div>
 
