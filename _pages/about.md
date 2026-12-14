@@ -37,4 +37,4 @@ I combine mathematical formulation with controlled computational experiments, us
 
 [Research agenda](/research-agenda/) · [Publications](/publications/) · [Projects](/projects/)
 
-I'm interested in academic and industrial research opportunities from spring 2027, particularly in intelligent systems, information and decision-making, and the evaluation of autonomous and agentic AI.
+<!-- I'm interested in academic and industrial research opportunities from spring 2027, particularly in intelligent systems, information and decision-making, and the evaluation of autonomous and agentic AI. -->
